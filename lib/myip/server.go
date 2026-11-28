@@ -84,8 +84,9 @@ func Register(r *mux.Router, config *conf.Config) { // TODO Refactor so we don't
 	secureConfig := secure.Options{
 		IsDevelopment: config.Debug,
 
-		SSLRedirect: true,
-		SSLHost:     "", // Use same host
+		SSLRedirect:     true,
+		SSLHost:         "", // Use same host
+		SSLProxyHeaders: map[string]string{"X-Forwarded-Proto": "https"},
 
 		// Ensure the client is using HTTPS
 		STSSeconds:           365 * 24 * 60 * 60,
