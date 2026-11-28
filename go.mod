@@ -1,6 +1,6 @@
 module bramp.net/myip
 
-go 1.26.0
+go 1.27
 
 require (
 	cloud.google.com/go/secretmanager v1.24.0
