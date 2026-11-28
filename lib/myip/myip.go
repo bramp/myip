@@ -139,9 +139,7 @@ func (s *DefaultServer) MyIPHandler(req *http.Request) (*Response, error) {
 // addToWg executes the function in a new gorountine and adds it to the WaitGroup, calling wg.Done
 // when finished. This makes it a little eaiser to use the WaitGroup.
 func addToWg(wg *sync.WaitGroup, f func()) {
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
+	wg.Go(func() {
 		f()
-	}()
+	})
 }

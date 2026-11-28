@@ -26,7 +26,7 @@ func (s *DefaultServer) JSONHandler(w http.ResponseWriter, req *http.Request) {
 	s.writeJSON(w, req, response)
 }
 
-func (s *DefaultServer) writeJSON(w http.ResponseWriter, req *http.Request, obj interface{}) {
+func (s *DefaultServer) writeJSON(w http.ResponseWriter, req *http.Request, obj any) {
 	w.Header().Set("Content-Type", "application/json")
 
 	if origin := req.Header.Get("Origin"); origin != "" {

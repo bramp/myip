@@ -78,7 +78,7 @@ func longestCommonString(lines []string) (int, int) {
 
 	// Matrix to keep track of the longest match found starting on each line
 	var m = make([][]int, 1+len(lines))
-	for i := 0; i < len(m); i++ {
+	for i := range m {
 		m[i] = make([]int, 1+len(lines))
 	}
 

@@ -7,7 +7,7 @@ def load_files(filepath):
         data = json.load(f)
     # The gcloud output has a 'files' key where keys are filenames
     # and values are objects containing 'sha1Sum' and potentially other info.
-    # Note: 'gcloud' describe doesn't always provide size directly, 
+    # Note: 'gcloud' describe doesn't always provide size directly,
     # but it provides the list of files.
     return data.get('deployment', {}).get('files', {})
 

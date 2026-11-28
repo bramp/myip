@@ -202,13 +202,13 @@ func TestJSONOutputFullResponse(t *testing.T) {
 		t.Fatalf("JSON marshal failed: %v", err)
 	}
 
-	var decoded map[string]interface{}
+	var decoded map[string]any
 	if err := json.Unmarshal(data, &decoded); err != nil {
 		t.Fatalf("JSON unmarshal failed: %v", err)
 	}
 
 	// Verify RDAP fields
-	rdapData, ok := decoded["RemoteAddrRDAP"].(map[string]interface{})
+	rdapData, ok := decoded["RemoteAddrRDAP"].(map[string]any)
 	if !ok {
 		t.Fatal("RemoteAddrRDAP missing or not an object")
 	}
@@ -219,11 +219,11 @@ func TestJSONOutputFullResponse(t *testing.T) {
 	}
 
 	// Verify entities have contact details
-	entities, ok := rdapData["Entities"].([]interface{})
+	entities, ok := rdapData["Entities"].([]any)
 	if !ok || len(entities) == 0 {
 		t.Fatal("RemoteAddrRDAP.Entities missing or empty")
 	}
-	entity := entities[0].(map[string]interface{})
+	entity := entities[0].(map[string]any)
 	for _, field := range []string{"Handle", "Name", "Roles", "Address", "Phone", "Email", "Entities"} {
 		if _, ok := entity[field]; !ok {
 			t.Errorf("RDAP Entity missing field %q", field)
@@ -231,17 +231,17 @@ func TestJSONOutputFullResponse(t *testing.T) {
 	}
 
 	// Verify nested entity
-	nestedEntities, ok := entity["Entities"].([]interface{})
+	nestedEntities, ok := entity["Entities"].([]any)
 	if !ok || len(nestedEntities) == 0 {
 		t.Fatal("Nested entities missing")
 	}
-	nestedEntity := nestedEntities[0].(map[string]interface{})
+	nestedEntity := nestedEntities[0].(map[string]any)
 	if nestedEntity["Handle"] != "ABUSE9298-ARIN" {
 		t.Errorf("Nested entity Handle = %v, want ABUSE9298-ARIN", nestedEntity["Handle"])
 	}
 
 	// Verify WHOIS fields
-	whoisData, ok := decoded["RemoteAddrWhois"].(map[string]interface{})
+	whoisData, ok := decoded["RemoteAddrWhois"].(map[string]any)
 	if !ok {
 		t.Fatal("RemoteAddrWhois missing or not an object")
 	}
@@ -259,7 +259,7 @@ func TestJSONOutputRDAPOnly(t *testing.T) {
 		t.Fatalf("JSON marshal failed: %v", err)
 	}
 
-	var decoded map[string]interface{}
+	var decoded map[string]any
 	if err := json.Unmarshal(data, &decoded); err != nil {
 		t.Fatalf("JSON unmarshal failed: %v", err)
 	}
@@ -281,7 +281,7 @@ func TestJSONOutputWhoisOnly(t *testing.T) {
 		t.Fatalf("JSON marshal failed: %v", err)
 	}
 
-	var decoded map[string]interface{}
+	var decoded map[string]any
 	if err := json.Unmarshal(data, &decoded); err != nil {
 		t.Fatalf("JSON unmarshal failed: %v", err)
 	}
@@ -306,12 +306,12 @@ func TestJSONOutputRDAPEmptyBody(t *testing.T) {
 		t.Fatalf("JSON marshal failed: %v", err)
 	}
 
-	var decoded map[string]interface{}
+	var decoded map[string]any
 	if err := json.Unmarshal(data, &decoded); err != nil {
 		t.Fatalf("JSON unmarshal failed: %v", err)
 	}
 
-	rdapData := decoded["RemoteAddrRDAP"].(map[string]interface{})
+	rdapData := decoded["RemoteAddrRDAP"].(map[string]any)
 	if rdapData["Error"] != "no RDAP servers found" {
 		t.Errorf("RDAP Error = %v, want 'no RDAP servers found'", rdapData["Error"])
 	}
@@ -325,17 +325,17 @@ func TestJSONOutputRDAPEventsAndRemarks(t *testing.T) {
 		t.Fatalf("JSON marshal failed: %v", err)
 	}
 
-	var decoded map[string]interface{}
+	var decoded map[string]any
 	json.Unmarshal(data, &decoded)
 
-	rdapData := decoded["RemoteAddrRDAP"].(map[string]interface{})
+	rdapData := decoded["RemoteAddrRDAP"].(map[string]any)
 
 	// Verify events
-	events := rdapData["Events"].([]interface{})
+	events := rdapData["Events"].([]any)
 	if len(events) != 2 {
 		t.Fatalf("Expected 2 events, got %d", len(events))
 	}
-	event0 := events[0].(map[string]interface{})
+	event0 := events[0].(map[string]any)
 	if event0["Action"] != "registration" {
 		t.Errorf("Event[0].Action = %v, want 'registration'", event0["Action"])
 	}
@@ -344,17 +344,17 @@ func TestJSONOutputRDAPEventsAndRemarks(t *testing.T) {
 	}
 
 	// Verify remarks
-	remarks := rdapData["Remarks"].([]interface{})
+	remarks := rdapData["Remarks"].([]any)
 	if len(remarks) != 1 {
 		t.Fatalf("Expected 1 remark, got %d", len(remarks))
 	}
-	remark := remarks[0].(map[string]interface{})
+	remark := remarks[0].(map[string]any)
 	if remark["Title"] != "Registration Comments" {
 		t.Errorf("Remark.Title = %v", remark["Title"])
 	}
 
 	// Verify links
-	links := rdapData["Links"].([]interface{})
+	links := rdapData["Links"].([]any)
 	if len(links) != 1 {
 		t.Fatalf("Expected 1 link, got %d", len(links))
 	}
