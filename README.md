@@ -1,4 +1,4 @@
-# MyIP [![License](https://img.shields.io/github/license/bramp/myip.svg)](https://github.com/bramp/myip#licence-apache-2) [![Build Status](https://img.shields.io/travis/bramp/myip.svg)](https://travis-ci.org/bramp/myip) [![Report card](https://goreportcard.com/badge/github.com/bramp/myip)](https://goreportcard.com/report/github.com/bramp/myip)
+# MyIP [![License](https://img.shields.io/github/license/bramp/myip.svg)](https://github.com/bramp/myip#licence-apache-2) [![Test](https://github.com/bramp/myip/actions/workflows/test.yml/badge.svg)](https://github.com/bramp/myip/actions/workflows/test.yml) [![Report card](https://goreportcard.com/badge/github.com/bramp/myip)](https://goreportcard.com/report/github.com/bramp/myip)
 by Andrew Brampton ([bramp.net](https://bramp.net))
 
 <!--

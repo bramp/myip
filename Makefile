@@ -1,8 +1,8 @@
-.PHONY: all analyze upgrade fix test-ci default check-update debug-env check imports fmt vet lint clean veryclean test deps test-ui serve deploy stage version gocloud
+.PHONY: all install format format-check analyze test test-ui test-ci fix upgrade default check-updates debug-env check fmt vet lint clean veryclean deps serve deploy stage version gcloud
 
 default: all
 
-all: format analyze test test-ui
+all: format-check analyze test test-ui
 
 # get the path to this Makefile
 TOP := $(dir $(lastword $(MAKEFILE_LIST)))
@@ -24,6 +24,10 @@ endif
 debug-env:
 	printenv | grep 'GO'
 
+install:
+	go mod download
+	yarn install --frozen-lockfile
+
 # Only update yarn if the package.json has changed.
 yarn.lock: package.json
 	yarn
@@ -44,37 +48,41 @@ upgrade:
 	go get -u ./...
 	go mod tidy
 
-analyze: vet lint
+format:
+	gofmt -w .
+	go tool goimports -w .
 
-check: deps fmt vet lint
+format-check:
+	test -z "$$(gofmt -l .)"
+	test -z "$$(go tool goimports -l .)"
 
-format: fmt
-
-fmt:
-	go fmt ./...
+fmt: format
 
 vet:
-	go vet -v ./...
+	go vet ./...
 
 lint:
-	staticcheck ./...
+	go tool staticcheck ./...
 
-test: check
+analyze: vet lint
+	go tool govulncheck ./...
+
+check: deps format-check analyze
+
+test:
 	go test ./...
 
 test-ui: deps
 	$(PLAYWRIGHT) test
 
-test-ci: test test-ui
+test-ci: format-check analyze
+	go test -race -shuffle=on -v ./...
+	$(MAKE) test-ui
 
 fix:
-	go fmt ./...
+	gofmt -w .
+	go tool goimports -w .
 	go fix ./...
-
-coverage: check
-	#goapp test -covermode=count -coverprofile=profile.cov lib/...
-	#goveralls -coverprofile=profile.cov -service=travis-ci
-	goveralls -service=travis-ci -debug
 
 version: appengine/version.go
 

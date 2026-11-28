@@ -2,43 +2,56 @@ name: Deploy to App Engine
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  schedule:
+    # Weekly deploy so auto-merged Dependabot updates roll out automatically
+    - cron: "0 14 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gcp-deploy-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   test:
     uses: ./.github/workflows/test.yml
 
   deploy:
-    needs: test
+    needs: [test]
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       id-token: write
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # Required for git describe
 
       - name: Set up Go
-        uses: actions/setup-go@v7
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: 'go.mod'
+          go-version-file: "go.mod"
+          cache: true
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '22'
-          cache: 'yarn'
+          node-version: "22"
+          cache: "yarn"
 
       - name: Install dependencies
-        run: yarn install
+        run: yarn install --frozen-lockfile
 
       - name: Update Version in code
         run: make version
 
-      - name: 'Check secrets'
+      - name: Check secrets
         env:
           WIF_PROVIDER_NAME: ${{ secrets.WIF_PROVIDER_NAME }}
           GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
@@ -48,21 +61,21 @@ jobs:
           if [ -z "$GCP_SERVICE_ACCOUNT" ]; then echo "GCP_SERVICE_ACCOUNT secret is not set"; exit 1; fi
           if [ -z "$GCP_PROJECT_ID" ]; then echo "GCP_PROJECT_ID secret is not set"; exit 1; fi
 
-      - id: 'auth'
-        uses: 'google-github-actions/auth@v3'
+      - id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
         with:
-          workload_identity_provider: '${{ secrets.WIF_PROVIDER_NAME }}'
-          service_account: '${{ secrets.GCP_SERVICE_ACCOUNT }}'
+          workload_identity_provider: ${{ secrets.WIF_PROVIDER_NAME }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
 
-      - name: 'Set up Cloud SDK'
-        uses: 'google-github-actions/setup-gcloud@v3'
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
         with:
-          version: 'latest'
-          install_components: 'app-engine-go'
+          version: latest
+          install_components: app-engine-go
 
-      - name: 'Deploy to App Engine'
-        uses: 'google-github-actions/deploy-appengine@v3'
+      - name: Deploy to App Engine
+        uses: google-github-actions/deploy-appengine@54d5fc7167ec790eb0233905e3cef384221b4619 # v3.0.1
         with:
-          project_id: '${{ secrets.GCP_PROJECT_ID }}'
-          deliverables: 'appengine/app.yaml'
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+          deliverables: appengine/app.yaml
           promote: true
