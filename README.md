@@ -1,17 +1,16 @@
-# MyIP [![License](https://img.shields.io/github/license/bramp/myip.svg)](https://github.com/bramp/myip#licence-apache-2) [![Test](https://github.com/bramp/myip/actions/workflows/test.yml/badge.svg)](https://github.com/bramp/myip/actions/workflows/test.yml) [![Report card](https://goreportcard.com/badge/github.com/bramp/myip)](https://goreportcard.com/report/github.com/bramp/myip)
-by Andrew Brampton ([bramp.net](https://bramp.net))
+# MyIP
 
-<!--
-Add these when available:
-[![Coverage](https://img.shields.io/coveralls/bramp/myip.svg)](https://coveralls.io/github/bramp/myip)
-[![GoDoc](https://godoc.org/github.com/bramp/myip?status.svg)](https://godoc.org/github.com/bramp/myip)
--->
+*(A better)* What's My IP Address web application. Determines both your IPv4 and IPv6 addresses, issues WHOIS and reverse DNS lookups, and shows all your HTTP headers.
 
-*(A better)* What's My IP Address web application.
-Determines both your IPv4 and IPv6 addresses, issues WHOIS and reverse DNS lookups, and shows all
-your HTTP headers.
+by Andrew Brampton ([bramp.net](https://bramp.net)) (c) 2017-2026
 
-Check it in action: [ip.bramp.net](https://ip.bramp.net/) or [read about it on my blog](https://blog.bramp.net/post/2017/02/20/building-a-better-whats-my-ip-site/).
+[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/bramp)
+
+[![License](https://img.shields.io/github/license/bramp/myip.svg)](https://github.com/bramp/myip#licence-apache-2) [![Test](https://github.com/bramp/myip/actions/workflows/test.yml/badge.svg)](https://github.com/bramp/myip/actions/workflows/test.yml) [![Report card](https://goreportcard.com/badge/github.com/bramp/myip)](https://goreportcard.com/report/github.com/bramp/myip)
+
+[Live Site](https://ip.bramp.net/) | [Blog Post](https://blog.bramp.net/post/2017/02/20/building-a-better-whats-my-ip-site/)
+
+---
 
 [![ip.bramp.net screenshot](screenshot.png)](https://ip.bramp.net/)
 
